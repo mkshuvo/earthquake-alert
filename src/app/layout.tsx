@@ -5,8 +5,13 @@ import { Inter } from 'next/font/google'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Earthquake Alert Service',
+  title: 'QuakeNow — Earthquake Monitor',
   description: 'An earthquake alert service that reflects the realtime earthquake data.',
+  manifest: '/manifest.webmanifest',
+  icons: {
+    icon: '/icons/icon-192.png',
+    apple: '/icons/icon-192.png',
+  },
 }
 
 export default function RootLayout({

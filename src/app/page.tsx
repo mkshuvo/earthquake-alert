@@ -10,6 +10,7 @@ import ParallaxBackground from './components/ParallaxBackground';
 import StatCard from './components/StatCard';
 import FilterPanel from './components/FilterPanel';
 import LatestNearMeBanner from './components/LatestNearMeBanner';
+import PushNotificationsCard from './components/PushNotificationsCard';
 import { EarthquakeCard } from './components/EarthquakeCard';
 import { EarthquakeDetails } from './components/EarthquakeDetails';
 import ConnectionStatus from './components/ConnectionStatus';
@@ -340,6 +341,8 @@ export default function Home() {
                   )}
                 </div>
               </div>
+
+              <PushNotificationsCard />
             </div>
           </div>
 
