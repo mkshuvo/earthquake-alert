@@ -6,6 +6,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      network: host
       args:
         NEXT_PUBLIC_API_URL: https://api.quakenow.ovh
         NEXT_PUBLIC_WEBSOCKET_URL: https://api.quakenow.ovh
