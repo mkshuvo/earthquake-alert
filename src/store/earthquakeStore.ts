@@ -84,6 +84,12 @@ export const useEarthquakeStore = create<EarthquakeStore>()(
       const uniqueEarthquakes = Array.from(
         new Map(earthquakes.map(eq => [eq.id, eq])).values()
       );
+      // Deterministic display order: newest occurrence first. The API
+      // cache path is ordered by write time, so never trust the arrival
+      // order here (homepage feed must match addEarthquake's ordering).
+      uniqueEarthquakes.sort(
+        (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
+      );
       set({ earthquakes: uniqueEarthquakes, error: null });
     },
 
