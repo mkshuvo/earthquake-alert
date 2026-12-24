@@ -14,8 +14,10 @@ services:
     environment:
       NEXT_PUBLIC_API_URL: https://api.quakenow.ovh
       NEXT_PUBLIC_WEBSOCKET_URL: https://api.quakenow.ovh
-    ports:
-      - "48291:3000"
+    # Host port mapping intentionally omitted: quakenow-nginx reaches this
+    # container via DNS (ea-frontend:3000) on earthquake_network. A host
+    # binding also re-triggers a leaked kiri-forge port reservation on this
+    # VPS (2026-12-24 incident) — keep it off unless debugging locally.
     healthcheck:
       test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000"]
       interval: 30s
