@@ -53,12 +53,10 @@ self.addEventListener('notificationclick', (event) => {
   event.notification.close();
 
   const data = event.notification.data || {};
+  // Only honor an explicit URL from the payload; there is no per-quake detail
+  // route in this app (details render as a modal on '/'), so default home.
   const targetUrl =
-    typeof data.url === 'string' && data.url.length > 0
-      ? data.url
-      : typeof data.id === 'string' && data.id.length > 0
-      ? `/earthquakes/${encodeURIComponent(data.id)}`
-      : '/';
+    typeof data.url === 'string' && data.url.length > 0 ? data.url : '/';
 
   event.waitUntil(
     (async () => {
